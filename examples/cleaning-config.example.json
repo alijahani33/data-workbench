@@ -1,0 +1,36 @@
+{
+  "trim": true,
+  "collapse_spaces": true,
+  "normalize_columns": true,
+  "normalize_persian": true,
+  "sanitize_formulas": true,
+  "date_columns": "auto",
+  "numeric_columns": "auto",
+  "missing": {
+    "strategy": "mode",
+    "fill_value": "Unknown",
+    "columns": {
+      "amount": {
+        "strategy": "median"
+      },
+      "total": {
+        "strategy": "median"
+      },
+      "unit_price": {
+        "strategy": "median"
+      }
+    }
+  },
+  "deduplicate": {
+    "enabled": true,
+    "subset": null,
+    "keep": "first"
+  },
+  "rename_columns": {
+    "cust_name": "customer_name",
+    "total_usd": "total_amount"
+  },
+  "select_columns": [],
+  "filters": [],
+  "output_encoding": "utf-8-sig"
+}

@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Test caches
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.bak
