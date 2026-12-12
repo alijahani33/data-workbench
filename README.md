@@ -4,7 +4,7 @@
 
 **Deterministic, zero-dependency Agent Skill & Python CLI suite for profiling, cleaning, formatting, and migrating Excel (`.xlsx`), CSV/TSV, JSON/JSONL, and SQL databases.**
 
-[![CI](https://github.com/AliJahani33/data-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/AliJahani33/data-workbench/actions/workflows/ci.yml)
+[![CI](https://github.com/alijahani33/data-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/alijahani33/data-workbench/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-2EA44F.svg)](#installation)
@@ -44,29 +44,45 @@ flowchart LR
 
 ## Installation
 
-### Antigravity (Global & Workspace)
+`data-workbench` follows the open [**Agent Skills**](https://agentskills.io) standard (`SKILL.md` + `scripts/` + `references/` + `examples/`). It works out of the box with **all Agent Skills-compatible AI assistants** (Claude Code, Cursor, OpenAI Codex, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, Antigravity, and more) — and also runs directly as a **standalone Python CLI**.
 
-**Global installation** (available across all projects):
+### Option 1: Universal One-Command Install (Recommended)
 
-```bash
-git clone https://github.com/AliJahani33/data-workbench.git ~/.gemini/config/skills/data-workbench
-```
-
-On Windows PowerShell:
-
-```powershell
-git clone https://github.com/AliJahani33/data-workbench.git "$HOME\.gemini\config\skills\data-workbench"
-```
-
-**Workspace installation** (scoped to a single repository):
+Install into any detected AI coding agent automatically:
 
 ```bash
-git clone https://github.com/AliJahani33/data-workbench.git .agents/skills/data-workbench
+npx skills add alijahani33/data-workbench
 ```
 
-### Agent Skills CLI / Multi-Agent Compatible
+### Option 2: Manual Install (`git clone`)
 
-`data-workbench` follows the open Agent Skills specification (`SKILL.md` with YAML frontmatter + bundled `scripts/`, `references/`, and `examples/`). It works seamlessly with **Claude Code**, **Cursor**, **Codex**, and any Agent Skills-compatible client — simply clone or copy the repository into your agent's skills directory (for example, `<agent-config>/skills/data-workbench`).
+Clone the repository into your AI assistant's skills directory (global or project-level):
+
+| AI Assistant / Platform | Project-Level Path | Global Path |
+| :--- | :--- | :--- |
+| **Universal / Standard** | `.agents/skills/data-workbench` | — |
+| **Claude Code** | `.claude/skills/data-workbench` | `~/.claude/skills/data-workbench` |
+| **Cursor** | `.cursor/skills/data-workbench` | `~/.cursor/skills/data-workbench` |
+| **OpenAI Codex** | `.codex/skills/data-workbench` | `~/.codex/skills/data-workbench` |
+| **GitHub Copilot (VS Code)** | `.github/skills/data-workbench` | `~/.copilot/skills/data-workbench` |
+| **Gemini CLI / Antigravity** | `.agents/skills/data-workbench` | `~/.gemini/skills/data-workbench` *(or `~/.gemini/config/skills/data-workbench`)* |
+| **Windsurf** | `.windsurf/skills/data-workbench` | `~/.codeium/windsurf/skills/data-workbench` |
+
+Example:
+
+```bash
+git clone https://github.com/alijahani33/data-workbench.git <your-skills-dir>/data-workbench
+```
+
+### Option 3: Standalone Python CLI (No AI Agent Required)
+
+You can also use the four scripts directly from any terminal without an AI agent:
+
+```bash
+git clone https://github.com/alijahani33/data-workbench.git
+cd data-workbench
+python scripts/profile_data.py your_file.xlsx --format md
+```
 
 ### Optional `openpyxl` Enhancement
 

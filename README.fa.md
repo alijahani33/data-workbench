@@ -4,7 +4,7 @@
 
 **مهارت عامل (Agent Skill) و مجموعه ابزارهای خط فرمان پایتون بدون وابستگی خارجی برای پروفایلینگ، پاک‌سازی، قالب‌بندی حرفه‌ای و انتقال داده‌های اکسل (`.xlsx`)، فایل‌های CSV/TSV، JSON/JSONL و پایگاه‌های داده SQL.**
 
-[![CI](https://github.com/AliJahani33/data-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/AliJahani33/data-workbench/actions/workflows/ci.yml)
+[![CI](https://github.com/alijahani33/data-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/alijahani33/data-workbench/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-2EA44F.svg)](#نصب-و-راه‌اندازی)
@@ -44,29 +44,45 @@ flowchart LR
 
 ## نصب و راه‌اندازی
 
-### آنتی‌گراویتی (سراسری و سطح پروژه)
+`data-workbench` مطابق با استاندارد باز [**Agent Skills**](https://agentskills.io) (`SKILL.md` + `scripts/` + `references/` + `examples/`) طراحی شده است. بنابراین با **تمام دستیارهای هوش مصنوعی** (Claude Code، Cursor، OpenAI Codex، Gemini CLI، GitHub Copilot، Windsurf، OpenCode، Antigravity و هر ابزار سازگار دیگر) کار می‌کند و همچنین به‌صورت **مستقل در ترمینال (Standalone Python CLI)** قابل استفاده است.
 
-**نصب سراسری (Global)** (در دسترس در تمام پروژه‌ها):
+### روش ۱: نصب یک‌دستوره برای همه هوش مصنوعی‌ها (پیشنهادی)
 
-```bash
-git clone https://github.com/AliJahani33/data-workbench.git ~/.gemini/config/skills/data-workbench
-```
-
-در PowerShell ویندوز:
-
-```powershell
-git clone https://github.com/AliJahani33/data-workbench.git "$HOME\.gemini\config\skills\data-workbench"
-```
-
-**نصب در سطح پروژه (Workspace):**
+این دستور به‌صورت خودکار اسکیل را برای ابزار هوش مصنوعی شما نصب می‌کند:
 
 ```bash
-git clone https://github.com/AliJahani33/data-workbench.git .agents/skills/data-workbench
+npx skills add alijahani33/data-workbench
 ```
 
-### سازگار با Agent Skills CLI و سایر عامل‌ها
+### روش ۲: نصب دستی (`git clone`) بر اساس ابزار هوش مصنوعی شما
 
-`data-workbench` مطابق با مشخصات استاندارد Agent Skills (شامل `SKILL.md` با frontmatter و پوشه‌های `scripts/`، `references/` و `examples/`) طراحی شده است و با **Claude Code**، **Cursor**، **Codex** و سایر کلاینت‌های سازگار کار می‌کند — کافی است مخزن را در پوشه مهارت‌های عامل مورد نظر (مثلاً `<agent-config>/skills/data-workbench`) قرار دهید.
+کافی است مخزن را در پوشه `skills` ابزار مورد نظرتان (در سطح پروژه یا سراسری) کلون کنید:
+
+| دستیار هوش مصنوعی / پلتفرم | مسیر در سطح پروژه | مسیر سراسری (Global) |
+| :--- | :--- | :--- |
+| **استاندارد عمومی (Universal)** | `.agents/skills/data-workbench` | — |
+| **Claude Code** | `.claude/skills/data-workbench` | `~/.claude/skills/data-workbench` |
+| **Cursor** | `.cursor/skills/data-workbench` | `~/.cursor/skills/data-workbench` |
+| **OpenAI Codex** | `.codex/skills/data-workbench` | `~/.codex/skills/data-workbench` |
+| **GitHub Copilot (VS Code)** | `.github/skills/data-workbench` | `~/.copilot/skills/data-workbench` |
+| **Gemini CLI / Antigravity** | `.agents/skills/data-workbench` | `~/.gemini/skills/data-workbench` *(یا `~/.gemini/config/skills/data-workbench`)* |
+| **Windsurf** | `.windsurf/skills/data-workbench` | `~/.codeium/windsurf/skills/data-workbench` |
+
+مثال:
+
+```bash
+git clone https://github.com/alijahani33/data-workbench.git <your-skills-dir>/data-workbench
+```
+
+### روش ۳: استفاده مستقیم بدون هوش مصنوعی (Standalone Python CLI)
+
+هر چهار اسکریپت را می‌توانید مستقیم از ترمینال روی فایل‌های خود اجرا کنید:
+
+```bash
+git clone https://github.com/alijahani33/data-workbench.git
+cd data-workbench
+python scripts/profile_data.py your_file.xlsx --format md
+```
 
 ### نصب اختیاری `openpyxl`
 
